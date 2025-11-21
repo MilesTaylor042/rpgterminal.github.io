@@ -1,0 +1,19 @@
+<div class="systems-container">
+    <h2>// SHIP SYSTEMS STATUS</h2>
+
+    <div class="system-list">
+        @if (gameState$ | async; as state) {
+        @for (system of state.systems; track system.name) {
+        <div class="system-row border-box">
+            <div class="sys-name">{{ system.name }}</div>
+            <div class="sys-status" [class.status-ok]="system.status === 'OPTIMAL'"
+                [class.status-warn]="system.status === 'WARNING' || system.status === 'OFFLINE'"
+                [class.status-err]="system.status === 'ERROR'">
+                {{ system.status }}
+            </div>
+            <div class="sys-details">{{ system.details }}</div>
+        </div>
+        }
+        }
+    </div>
+</div>

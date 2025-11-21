@@ -1,0 +1,31 @@
+<div class="crew-container">
+    <h2>// CREW MANIFEST</h2>
+
+    <table class="crew-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>RANK</th>
+                <th>STATUS</th>
+                <th>VITALS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (gameState$ | async; as state) {
+            @for (member of state.crew; track member.id) {
+            <tr>
+                <td>{{ member.id }}</td>
+                <td>{{ member.name }}</td>
+                <td>{{ member.rank }}</td>
+                <td [class.text-alert]="member.status === 'DECEASED' || member.status === 'DESTROYED'"
+                    [class.text-dim]="member.status === 'MIA'">
+                    {{ member.status }}
+                </td>
+                <td>{{ member.vitals }}</td>
+            </tr>
+            }
+            }
+        </tbody>
+    </table>
+</div>

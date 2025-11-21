@@ -1,0 +1,188 @@
+.emergency-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.emergency-container h2 {
+    font-family: var(--font-pixel);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.section {
+    margin-bottom: 2rem;
+}
+
+.section h3 {
+    font-family: var(--font-pixel);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--color-secondary);
+}
+
+/* Beacon Panel */
+.beacon-panel {
+    border: 1px solid var(--color-primary-dim);
+    padding: 1.5rem;
+}
+
+.beacon-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.beacon-light {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary-dim);
+    border: 2px solid var(--color-primary-dim);
+}
+
+.beacon-light.active {
+    background: var(--color-alert);
+    border-color: var(--color-alert);
+    box-shadow: 0 0 10px var(--color-alert);
+    animation: blink 1s infinite;
+}
+
+.status-text {
+    font-family: var(--font-pixel);
+    font-size: 1.2rem;
+}
+
+/* Power Panel */
+.power-panel {
+    border: 1px solid var(--color-primary-dim);
+    padding: 1.5rem;
+}
+
+.power-toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.power-toggle-item {
+    border: 1px solid var(--color-primary-dim);
+    padding: 1rem;
+    transition: all 0.3s;
+}
+
+.power-toggle-item.active {
+    border-color: var(--color-alert);
+    background: rgba(255, 0, 0, 0.05);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.toggle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--color-primary-dim);
+}
+
+.system-name {
+    font-family: var(--font-pixel);
+    font-size: 1.1rem;
+}
+
+.toggle-status {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.power-toggle-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.75rem;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.power-toggle-btn:hover {
+    background: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.power-toggle-btn.active {
+    border-color: var(--color-alert);
+    color: var(--color-alert);
+}
+
+.power-toggle-btn.active:hover {
+    background: var(--color-alert);
+    color: #000;
+    box-shadow: 0 0 10px var(--color-alert);
+}
+
+/* Fire Panel */
+.fire-panel {
+    border: 1px solid var(--color-primary-dim);
+    padding: 1.5rem;
+}
+
+.fire-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.fire-button {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.75rem;
+    font-family: var(--font-pixel);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.fire-button:hover {
+    background: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.fire-button.danger {
+    border-color: var(--color-alert);
+    color: var(--color-alert);
+}
+
+.fire-button.danger:hover {
+    background: var(--color-alert);
+    box-shadow: 0 0 10px var(--color-alert);
+}
+
+/* Shared Styles */
+.toggle-button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 0.75rem;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+}
+
+.toggle-button:hover {
+    background: var(--color-primary);
+    color: #000;
+    box-shadow: 0 0 10px var(--color-primary);
+}

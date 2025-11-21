@@ -1,0 +1,78 @@
+<div class="comms-terminal">
+    <div class="terminal-header">
+        <h1>// COMMUNICATIONS ARRAY</h1>
+        <div class="terminal-id">TERMINAL ID: COMMS-01</div>
+    </div>
+
+    @if (gameState$ | async; as state) {
+    <div class="comms-content">
+        <!-- Message Log Section -->
+        <div class="section">
+            <h2>// MESSAGE LOG</h2>
+
+            @if (state.messages && state.messages.length > 0) {
+            <div class="message-list">
+                @for (message of state.messages; track message.id) {
+                <div class="message-item border-box">
+                    <div class="message-header">
+                        <span class="message-time">{{ message.timestamp }}</span>
+                        <span class="message-route">
+                            FROM: {{ message.from }} → TO: {{ message.to }}
+                        </span>
+                    </div>
+
+                    @if (!isDecrypted(message)) {
+                    <div class="encrypted-message">
+                        <p class="text-dim">>>>> ENCRYPTED TRANSMISSION - DECRYPTION KEY REQUIRED</p>
+                        <div class="decrypt-container">
+                            <input type="password" [(ngModel)]="decryptionInputs[message.id]"
+                                placeholder="ENTER DECRYPTION KEY" class="password-input"
+                                (keyup.enter)="decryptMessage(message)" />
+                            <button class="unlock-button" (click)="decryptMessage(message)">
+                                DECRYPT
+                            </button>
+                        </div>
+                    </div>
+                    } @else {
+                    <div class="message-content">
+                        <p>{{ message.content }}</p>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+            } @else {
+            <div class="no-data text-dim">
+                <p>NO MESSAGES IN LOG</p>
+            </div>
+            }
+        </div>
+
+        <!-- Frequency Scanner Section -->
+        <div class="section">
+            <h2>// FREQUENCY SCANNER</h2>
+
+            @if (state.frequencies && state.frequencies.length > 0) {
+            <div class="frequency-list">
+                @for (freq of state.frequencies; track freq.id) {
+                <div class="frequency-item border-box" [class.selected]="selectedFrequency === freq.id">
+                    <div class="freq-header">
+                        <span class="freq-number">{{ freq.frequency }}</span>
+                        <span class="freq-status" [class.text-alert]="freq.encrypted"
+                            [class.text-normal]="!freq.encrypted">
+                            {{ freq.encrypted ? 'ENCRYPTED' : 'CLEAR' }}
+                        </span>
+                    </div>
+                    <div class="freq-signal">{{ freq.signal }}</div>
+                </div>
+                }
+            </div>
+            } @else {
+            <div class="no-data text-dim">
+                <p>NO FREQUENCIES DETECTED</p>
+            </div>
+            }
+        </div>
+    </div>
+    }
+</div>

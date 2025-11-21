@@ -1,0 +1,50 @@
+@if (gameState$ | async; as state) {
+<div class="dashboard-container">
+    <h2>// SHIP STATUS OVERVIEW</h2>
+
+    <div class="status-grid">
+        <div class="status-card border-box">
+            <h3>HULL INTEGRITY</h3>
+            <div class="value">{{ state.dashboard.hull }}%</div>
+            <div class="bar">
+                <div class="fill" [style.width.%]="state.dashboard.hull"></div>
+            </div>
+        </div>
+        <div class="status-card border-box">
+            <h3>FUEL RESERVES</h3>
+            <div class="value" [class.text-alert]="state.dashboard.fuel < 20"
+                [class.text-normal]="state.dashboard.fuel >= 20">{{ state.dashboard.fuel
+                }}%</div>
+            <div class="bar">
+                <div class="fill" [class.alert]="state.dashboard.fuel < 20" [class.normal]="state.dashboard.fuel >= 20"
+                    [style.width.%]="state.dashboard.fuel"></div>
+            </div>
+        </div>
+        <div class="status-card border-box">
+            <h3>OXYGEN LEVELS</h3>
+            <div class="value">{{ state.dashboard.oxygen }}%</div>
+            <div class="bar">
+                <div class="fill" [style.width.%]="state.dashboard.oxygen"></div>
+            </div>
+        </div>
+        <div class="status-card border-box">
+            <h3>REACTOR</h3>
+            <div class="value" [class.text-alert]="state.dashboard.reactor === 'CRITICAL'"
+                [class.text-normal]="state.dashboard.reactor === 'STABLE'">{{
+                state.dashboard.reactor }}</div>
+        </div>
+    </div>
+
+    <div class="alerts-section border-box">
+        <h3>// ACTIVE ALERTS</h3>
+        <ul>
+            @for (alert of state.alerts; track alert) {
+            <li [class.text-alert]="alert.toLowerCase().includes('warning')"
+                [class.text-normal]="!alert.toLowerCase().includes('warning')">> {{ alert }}</li>
+            } @empty {
+            <li class="text-dim">> NO ACTIVE ALERTS</li>
+            }
+        </ul>
+    </div>
+</div>
+}

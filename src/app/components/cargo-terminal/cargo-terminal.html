@@ -1,0 +1,53 @@
+<div class="cargo-terminal">
+    <div class="terminal-header">
+        <h1>// CARGO BAY TERMINAL</h1>
+        <div class="terminal-id">TERMINAL ID: CARGO-01</div>
+    </div>
+
+    @if (gameState$ | async; as state) {
+    <div class="cargo-container">
+        <h2>// CONTAINER MANIFEST</h2>
+
+        @if (state.cargoContainers && state.cargoContainers.length > 0) {
+        <div class="container-list">
+            @for (container of state.cargoContainers; track container.id) {
+            <div class="container-item border-box">
+                <div class="container-header">
+                    <span class="container-id">{{ container.id }}</span>
+                    <span class="container-status" [class.text-alert]="isLocked(container)"
+                        [class.text-normal]="!isLocked(container)">
+                        {{ isLocked(container) ? 'LOCKED' : 'UNLOCKED' }}
+                    </span>
+                </div>
+
+                <div class="container-description">{{ container.description }}</div>
+
+                @if (isLocked(container)) {
+                <div class="lock-section">
+                    <p class="text-dim">ACCESS CODE REQUIRED</p>
+                    <div class="password-input-container">
+                        <input type="password" [(ngModel)]="passwordInputs[container.id]"
+                            placeholder="ENTER ACCESS CODE" class="password-input"
+                            (keyup.enter)="unlockContainer(container)" />
+                        <button class="unlock-button" (click)="unlockContainer(container)">
+                            UNLOCK
+                        </button>
+                    </div>
+                </div>
+                } @else {
+                <div class="container-contents">
+                    <h3>CONTENTS:</h3>
+                    <p>{{ container.contents || 'EMPTY' }}</p>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="no-data text-dim">
+            <p>NO CARGO DATA AVAILABLE</p>
+        </div>
+        }
+    </div>
+    }
+</div>

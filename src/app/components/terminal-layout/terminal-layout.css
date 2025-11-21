@@ -1,0 +1,130 @@
+.terminal-frame {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.header-left h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.sub-header {
+    font-size: 1rem;
+    color: var(--color-primary-dim);
+    margin-top: 0.5rem;
+}
+
+.header-right {
+    text-align: right;
+}
+
+.status-indicator {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: 2px 8px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.terminal-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.terminal-nav {
+    width: 250px;
+    border-right: 1px solid var(--color-primary-dim);
+    padding-right: 2rem;
+    margin-right: 2rem;
+}
+
+.terminal-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.terminal-nav li {
+    margin-bottom: 1rem;
+}
+
+.terminal-nav a {
+    display: block;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+}
+
+.terminal-nav a.active {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: bold;
+}
+
+.terminal-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.terminal-footer {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-primary-dim);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-primary-dim);
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .terminal-body {
+        flex-direction: column;
+    }
+
+    .terminal-nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--color-primary-dim);
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .terminal-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}

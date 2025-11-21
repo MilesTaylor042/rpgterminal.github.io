@@ -1,0 +1,123 @@
+<div class="emergency-container">
+    <h2>// EMERGENCY PROTOCOLS</h2>
+
+    @if (gameState$ | async; as state) {
+
+    <!-- Distress Beacon -->
+    <div class="section">
+        <h3>DISTRESS BEACON</h3>
+
+        <div class="beacon-panel border-box">
+            <div class="beacon-status">
+                <span class="beacon-light" [class.active]="state.emergencyStatus?.distressBeacon"></span>
+                <span class="status-text" [class.text-alert]="state.emergencyStatus?.distressBeacon">
+                    {{ state.emergencyStatus?.distressBeacon ? 'BEACON ACTIVE' : 'BEACON INACTIVE' }}
+                </span>
+            </div>
+
+            @if (state.emergencyStatus?.distressBeacon) {
+            <p class="text-dim">BROADCASTING ON EMERGENCY FREQUENCY 121.500 MHz</p>
+            <p class="text-dim">ESTIMATED RANGE: 15 LIGHT-YEARS</p>
+            }
+
+            <button class="toggle-button" [class.danger-button]="state.emergencyStatus?.distressBeacon"
+                (click)="toggleDistressBeacon()">
+                {{ state.emergencyStatus?.distressBeacon ? 'DEACTIVATE BEACON' : 'ACTIVATE BEACON' }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Emergency Power Routing -->
+    @if (state.emergencyStatus?.powerRouting) {
+    <div class="section">
+        <h3>EMERGENCY POWER ROUTING</h3>
+
+        <div class="power-panel border-box">
+            <p class="text-dim">ACTIVATE EMERGENCY POWER (MAX 2 SYSTEMS)</p>
+
+            <div class="power-toggle-grid">
+                <div class="power-toggle-item" [class.active]="state.emergencyStatus!.powerRouting!.lifeSupport">
+                    <div class="toggle-header">
+                        <span class="system-name">LIFE SUPPORT</span>
+                        <span class="toggle-status"
+                            [class.text-alert]="state.emergencyStatus!.powerRouting!.lifeSupport">
+                            {{ state.emergencyStatus!.powerRouting!.lifeSupport ? 'ACTIVE' : 'STANDBY' }}
+                        </span>
+                    </div>
+                    <button class="power-toggle-btn" [class.active]="state.emergencyStatus!.powerRouting!.lifeSupport"
+                        (click)="toggleEmergencyPower('lifeSupport')">
+                        {{ state.emergencyStatus!.powerRouting!.lifeSupport ? 'DEACTIVATE' : 'ACTIVATE' }}
+                    </button>
+                </div>
+
+                <div class="power-toggle-item" [class.active]="state.emergencyStatus!.powerRouting!.engines">
+                    <div class="toggle-header">
+                        <span class="system-name">ENGINES</span>
+                        <span class="toggle-status" [class.text-alert]="state.emergencyStatus!.powerRouting!.engines">
+                            {{ state.emergencyStatus!.powerRouting!.engines ? 'ACTIVE' : 'STANDBY' }}
+                        </span>
+                    </div>
+                    <button class="power-toggle-btn" [class.active]="state.emergencyStatus!.powerRouting!.engines"
+                        (click)="toggleEmergencyPower('engines')">
+                        {{ state.emergencyStatus!.powerRouting!.engines ? 'DEACTIVATE' : 'ACTIVATE' }}
+                    </button>
+                </div>
+
+                <div class="power-toggle-item" [class.active]="state.emergencyStatus!.powerRouting!.weapons">
+                    <div class="toggle-header">
+                        <span class="system-name">WEAPONS</span>
+                        <span class="toggle-status" [class.text-alert]="state.emergencyStatus!.powerRouting!.weapons">
+                            {{ state.emergencyStatus!.powerRouting!.weapons ? 'ACTIVE' : 'STANDBY' }}
+                        </span>
+                    </div>
+                    <button class="power-toggle-btn" [class.active]="state.emergencyStatus!.powerRouting!.weapons"
+                        (click)="toggleEmergencyPower('weapons')">
+                        {{ state.emergencyStatus!.powerRouting!.weapons ? 'DEACTIVATE' : 'ACTIVATE' }}
+                    </button>
+                </div>
+
+                <div class="power-toggle-item" [class.active]="state.emergencyStatus!.powerRouting!.shields">
+                    <div class="toggle-header">
+                        <span class="system-name">SHIELDS</span>
+                        <span class="toggle-status" [class.text-alert]="state.emergencyStatus!.powerRouting!.shields">
+                            {{ state.emergencyStatus!.powerRouting!.shields ? 'ACTIVE' : 'STANDBY' }}
+                        </span>
+                    </div>
+                    <button class="power-toggle-btn" [class.active]="state.emergencyStatus!.powerRouting!.shields"
+                        (click)="toggleEmergencyPower('shields')">
+                        {{ state.emergencyStatus!.powerRouting!.shields ? 'DEACTIVATE' : 'ACTIVATE' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Fire Suppression -->
+    <div class="section">
+        <h3>FIRE SUPPRESSION SYSTEMS</h3>
+
+        <div class="fire-panel border-box">
+            <p class="text-dim">ACTIVATE SUPPRESSION FOR SPECIFIC SECTIONS</p>
+
+            <div class="fire-sections">
+                <button class="fire-button" (click)="activateFireSuppression('DECK A')">
+                    DECK A - ACTIVATE FOAM
+                </button>
+                <button class="fire-button" (click)="activateFireSuppression('DECK B')">
+                    DECK B - ACTIVATE FOAM
+                </button>
+                <button class="fire-button danger" (click)="activateFireSuppression('DECK C')">
+                    DECK C - EMERGENCY VENT
+                </button>
+                <button class="fire-button" (click)="activateFireSuppression('CARGO BAY')">
+                    CARGO BAY - ACTIVATE FOAM
+                </button>
+            </div>
+
+            <p class="text-alert">! WARNING: VENTING WILL DEPRESSURIZE SECTION</p>
+        </div>
+    </div>
+
+    }
+</div>

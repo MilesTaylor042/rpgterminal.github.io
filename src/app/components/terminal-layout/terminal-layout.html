@@ -1,0 +1,34 @@
+<div class="terminal-frame">
+    <header class="terminal-header">
+        <div class="header-left">
+            <h1>{{ (gameState$ | async)?.shipName || 'COMPANY AVARICE' }}</h1>
+            <div class="sub-header">REG: 2938-B // CLASS: FREIGHTER</div>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator">ONLINE</div>
+            <div class="time-display">2184.11.21</div>
+        </div>
+    </header>
+
+    <div class="terminal-body">
+        <nav class="terminal-nav">
+            <ul>
+                <li><a routerLink="/dashboard" routerLinkActive="active">> DASHBOARD</a></li>
+                <li><a routerLink="/systems" routerLinkActive="active">> SYSTEMS</a></li>
+                <li><a routerLink="/crew" routerLinkActive="active">> CREW</a></li>
+                <li><a routerLink="/logs" routerLinkActive="active">> LOGS</a></li>
+                <li><a routerLink="/security" routerLinkActive="active">> SECURITY</a></li>
+                <li><a routerLink="/emergency" routerLinkActive="active">> EMERGENCY</a></li>
+            </ul>
+        </nav>
+
+        <main class="terminal-content">
+            <ng-content></ng-content>
+        </main>
+    </div>
+
+    <footer class="terminal-footer">
+        <div>EVODYNE TERMINAL v4.2.12</div>
+        <div>UNAUTHORIZED ACCESS WILL RESULT IN CONTRACT TERMINATION</div>
+    </footer>
+</div>

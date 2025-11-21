@@ -1,0 +1,39 @@
+.offline-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000;
+    color: var(--color-alert, #ff0000);
+    font-family: monospace;
+    text-align: center;
+}
+
+.offline-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px var(--color-alert, #ff0000);
+}
+
+.offline-content p {
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+}
+
+.blink {
+    animation: blink 1s infinite;
+    font-size: 3rem;
+    margin-top: 1rem;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}

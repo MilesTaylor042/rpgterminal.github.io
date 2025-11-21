@@ -1,0 +1,30 @@
+<div class="logs-container">
+    <h2>// MISSION LOGS</h2>
+
+    @if (gameState$ | async; as state) {
+    @for (log of state.logs; track log.date) {
+    <div class="log-entry border-box">
+        <div class="log-header">
+            <span class="log-date">{{ log.date }}</span>
+            <span class="log-author">{{ log.author }}</span>
+        </div>
+        <div class="log-content">
+            @if (isLocked(log)) {
+            <div class="locked-log">
+                <p class="text-dim">LOG ENCRYPTED - AUTHORIZATION REQUIRED</p>
+                <div class="password-input-container">
+                    <input type="password" [(ngModel)]="passwordInputs[log.date]" placeholder="ENTER ACCESS CODE"
+                        class="password-input" (keyup.enter)="checkPassword(log)" />
+                    <button class="unlock-button" (click)="checkPassword(log)">
+                        UNLOCK
+                    </button>
+                </div>
+            </div>
+            } @else {
+            <p>{{ log.content }}</p>
+            }
+        </div>
+    </div>
+    }
+    }
+</div>

@@ -1,0 +1,90 @@
+<div class="security-container">
+    <h2>// SECURITY & ACCESS CONTROL</h2>
+
+    @if (gameState$ | async; as state) {
+
+    @if (!securityUnlocked) {
+    <!-- Security Password Screen -->
+    <div class="security-lock">
+        <div class="lock-panel border-box">
+            <h3 class="text-alert">RESTRICTED ACCESS</h3>
+            <p class="text-dim">SECURITY CLEARANCE REQUIRED</p>
+
+            <div class="password-container">
+                <input type="password" [(ngModel)]="securityPassword" placeholder="ENTER SECURITY CODE"
+                    class="password-input" (keyup.enter)="unlockSecurity()" />
+                <button class="unlock-button" (click)="unlockSecurity()">
+                    UNLOCK
+                </button>
+            </div>
+        </div>
+    </div>
+    } @else {
+    <!-- Security Controls (unlocked) -->
+
+    <!-- Quarantine Status -->
+    @if (state.quarantineActive !== undefined) {
+    <div class="section">
+        <h3>QUARANTINE PROTOCOLS</h3>
+        <div class="quarantine-status border-box">
+            <div class="status-indicator" [class.active]="state.quarantineActive">
+                <span class="indicator-light" [class.active]="state.quarantineActive"></span>
+                <span class="status-text" [class.text-alert]="state.quarantineActive">
+                    {{ state.quarantineActive ? 'QUARANTINE ACTIVE' : 'QUARANTINE INACTIVE' }}
+                </span>
+            </div>
+            @if (state.quarantineActive) {
+            <p class="text-dim">ALL SECTIONS SEALED - MEDICAL AUTHORIZATION REQUIRED</p>
+            }
+
+            <button class="toggle-button" [class.danger-button]="!state.quarantineActive" (click)="toggleQuarantine()">
+                {{ state.quarantineActive ? 'DEACTIVATE QUARANTINE' : 'ACTIVATE QUARANTINE' }}
+            </button>
+        </div>
+    </div>
+    }
+
+    <!-- Door Control Grid -->
+    <div class="section">
+        <h3>DOOR CONTROL SYSTEM</h3>
+
+        @if (state.doors && state.doors.length > 0) {
+        <div class="door-grid">
+            @for (door of state.doors; track door.id) {
+            <div class="door-item border-box" [class.door-locked]="door.locked" [class.door-unlocked]="!door.locked"
+                [class.door-malfunction]="door.malfunctioning">
+                <div class="door-header">
+                    <span class="door-id">{{ door.id }}</span>
+                    <span class="door-status" [class.text-alert]="door.locked || door.malfunctioning"
+                        [class.text-normal]="!door.locked && !door.malfunctioning">
+                        {{ door.malfunctioning ? 'MALFUNCTION' : (door.locked ? 'LOCKED' : 'UNLOCKED') }}
+                    </span>
+                </div>
+
+                <div class="door-info">
+                    <div class="door-name">{{ door.name }}</div>
+                    <div class="door-location text-dim">{{ door.location }}</div>
+                </div>
+
+                @if (!door.malfunctioning) {
+                <div class="door-controls">
+                    <button class="toggle-button" (click)="toggleDoorLock(door.id)" [class.lock-btn]="!door.locked"
+                        [class.unlock-btn]="door.locked">
+                        {{ door.locked ? 'UNLOCK' : 'LOCK' }}
+                    </button>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="no-data text-dim">
+            <p>NO DOOR CONTROL DATA AVAILABLE</p>
+        </div>
+        }
+    </div>
+
+    }
+
+    }
+</div>

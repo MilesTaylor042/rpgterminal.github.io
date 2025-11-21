@@ -1,0 +1,23 @@
+@switch (gameState()?.terminalMode) {
+@case ('main') {
+<app-terminal-layout>
+  <router-outlet></router-outlet>
+</app-terminal-layout>
+}
+@case ('cargo') {
+<app-cargo-terminal></app-cargo-terminal>
+}
+@case ('comms') {
+<app-comms-terminal></app-comms-terminal>
+}
+@default {
+<div class="offline-screen">
+  <div class="offline-content">
+    <h1>TERMINAL OFFLINE</h1>
+    <div class="blink">
+      <p>CONNECTION LOST</p>
+    </div>
+  </div>
+</div>
+}
+}
